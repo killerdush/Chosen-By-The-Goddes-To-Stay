@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chosen By The Goddes To Stay — Celestial AI Roleplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-midnight: #060813;
+      --bg-indigo: #0d1226;
+      --bg-glass: rgba(13, 18, 38, 0.78);
+      --bg-glass-dark: rgba(7, 10, 22, 0.9);
+      --text-primary: #f1f5ff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --lavender: #c084fc;
+      --lavender-light: #e9d5ff;
+      --amethyst: #9333ea;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --border-lavender: rgba(192, 132, 252, 0.25);
+      --border-gold: rgba(251, 191, 36, 0.38);
+      --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-midnight);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #191f45 0%, #090d1e 48%, #060813 100%);
+      position: relative;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       2. STARFIELD CANVAS & CELESTIAL AMBIENT GLOW
+       ========================================================================== */
+    #starfieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .nebula-top {
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(99, 102, 241, 0.08) 55%, transparent 75%);
+      filter: blur(55px);
+    }
+
+    .nebula-bottom {
+      position: absolute;
+      bottom: -140px;
+      right: -120px;
+      width: 680px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.14) 0%, transparent 70%);
+      filter: blur(65px);
+    }
+
+    /* ==========================================================================
+       3. CONTAINER, GLASSMORPHISM & BUTTONS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-lavender);
+      border-radius: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-gold {
+      border-color: var(--border-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(168, 85, 247, 0.14);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(180deg, #ffffff 0%, #e0e7ff 58%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
+      color: #ffffff;
+      border: 1px solid rgba(233, 213, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(147, 51, 234, 0.42);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #a855f7 0%, #818cf8 100%);
+      box-shadow: 0 16px 34px rgba(168, 85, 247, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(13, 18, 38, 0.88);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: var(--gold);
+    }
+
+    /* Art Frame with Built-in Fallback */
+    .art-box {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 28%, #261c52 0%, #0e142b 68%, #060813 100%);
+    }
+
+    .art-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease, transform 0.45s ease;
+    }
+
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--lavender-light);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      background: radial-gradient(circle at 50% 35%, rgba(192, 132, 252, 0.24), rgba(6, 8, 19, 0.94));
+    }
+
+    .art-box.art-ready img {
+      display: block;
+    }
+
+    .art-box.art-ready .art-fallback {
+      display: none;
+    }
+
+    .art-box:not(.art-ready) .art-fallback {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       4. STICKY GLASS NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 8, 19, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.18);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .brand-crescent {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef3c7, #fbbf24 65%, #d97706);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-crescent::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #080c1c;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--lavender);
+    }
+
+    .nav-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .brand {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 82px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-moon {
+      position: absolute;
+      top: 20px;
+      right: 10%;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e0e7ff 45%, #a5b4fc 78%, rgba(168, 85, 247, 0.14) 100%);
+      box-shadow: 0 0 85px 25px rgba(192, 132, 252, 0.28), 0 0 155px 55px rgba(139, 92, 246, 0.18);
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatMoon 9s ease-in-out infinite;
+    }
+
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(13, 18, 38, 0.86);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .dot-gold {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.5vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.14;
+      background: linear-gradient(180deg, #ffffff 0%, #e0e7ff 52%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 35px rgba(168, 85, 247, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--lavender-light);
+      margin-bottom: 22px;
+    }
+
+    .hero-hook {
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: rgba(13, 18, 38, 0.8);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-left: 3px solid var(--gold);
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.72;
+      margin-bottom: 28px;
+    }
+
+    .hero-hook strong {
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card-wrap {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-arch-frame {
+      border-radius: 200px 200px 26px 26px;
+      padding: 10px;
+      background: linear-gradient(165deg, rgba(251, 191, 36, 0.45) 0%, rgba(192, 132, 252, 0.35) 50%, rgba(13, 18, 38, 0.92) 100%);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.72), 0 0 45px rgba(192, 132, 252, 0.24);
+    }
+
+    .hero-arch-box {
+      border-radius: 192px 192px 18px 18px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .hero-badge-bottom {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 92%;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(6, 8, 19, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-hook {
+        text-align: left;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-card-wrap {
+        max-width: 330px;
+      }
+    }
+
+    /* ==========================================================================
+       6. STORY & LUNA ALLEGORY SECTION (#story)
+       ========================================================================== */
+    .allegory-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .allegory-portrait-box {
+      border-radius: 20px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border-gold);
+    }
+
+    .allegory-card {
+      padding: 32px;
+    }
+
+    .allegory-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .allegory-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin-bottom: 16px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(192, 132, 252, 0.18);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-grid strong {
+      color: var(--gold);
+    }
+
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-box {
+      padding: 26px 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pillar-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .pillar-box p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 880px) {
+      .allegory-grid, .pillars-row, .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .allegory-card {
+        padding: 24px 20px;
+      }
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE 12-EXPRESSION LUNA SHOWCASE (#luna)
+       ========================================================================== */
+    .luna-panel {
+      padding: 32px;
+    }
+
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .mood-pill {
+      padding: 9px 15px;
+      border-radius: 13px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(13, 18, 38, 0.88);
+      color: var(--text-secondary);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .mood-pill:hover {
+      color: #ffffff;
+      border-color: rgba(192, 132, 252, 0.55);
+    }
+
+    .mood-pill.active {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.9), rgba(79, 70, 229, 0.9));
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.35);
+    }
+
+    .luna-stage {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .luna-stage-box {
+      border-radius: 20px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border-gold);
+    }
+
+    .luna-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: rgba(168, 85, 247, 0.16);
+      color: var(--lavender-light);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .chip.gold {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold-soft);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .luna-stage-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .luna-stage-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--gold-soft);
+      padding: 12px 16px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 14px;
+    }
+
+    .luna-stage-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+
+    /* All 12 Character Images Grid */
+    .all-expressions-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 14px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(192, 132, 252, 0.16);
+    }
+
+    .expressions-12-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .expr-tile {
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(7, 10, 22, 0.78);
+      border: 1px solid rgba(192, 132, 252, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .expr-tile:hover, .expr-tile.active {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .expr-tile-img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    .expr-tile-label {
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--lavender-light);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .expressions-12-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .luna-panel {
+        padding: 22px 16px;
+      }
+      .luna-stage {
+        grid-template-columns: 1fr;
+      }
+      .luna-stage-box {
+        max-width: 290px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .expressions-12-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       8. SANCTUARY LOCATIONS GALLERY (#sanctuary)
+       ========================================================================== */
+    .sanctuary-stage {
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .sanctuary-stage-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .sanctuary-stage-img {
+      border-radius: 18px;
+      aspect-ratio: 1 / 1;
+      max-height: 440px;
+      width: 100%;
+      border: 1px solid var(--border-gold);
+    }
+
+    .sanctuary-stage-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .sanctuary-stage-info p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .sanctuary-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .sanctuary-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-glass);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      text-align: left;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .sanctuary-card:hover, .sanctuary-card.active {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .sanctuary-card-img {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    .sanctuary-card-title {
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .sanctuary-stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .sanctuary-stage-img {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .sanctuary-grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .sanctuary-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       9. PROLOGUE 2-PAGE COMIC SECTION (#prologue)
+       ========================================================================== */
+    .comic-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .comic-card {
+      padding: 18px;
+      text-align: left;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .comic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .comic-img-box {
+      border-radius: 16px;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      margin-bottom: 14px;
+    }
+
+    .comic-card:hover .comic-img-box img {
+      transform: scale(1.02);
+    }
+
+    .comic-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .comic-footer h3 {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+
+    .comic-footer p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .zoom-badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+      .comic-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       10. INTERACTIVE "FIRST WHISPER" DEMO (#whisper)
+       ========================================================================== */
+    .demo-shell {
+      max-width: 940px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 24px;
+      background: rgba(7, 10, 22, 0.92);
+      border-bottom: 1px solid rgba(192, 132, 252, 0.2);
+      gap: 12px;
+    }
+
+    .demo-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .demo-body {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      padding: 26px;
+      align-items: start;
+    }
+
+    .demo-portrait-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: rgba(6, 8, 19, 0.88);
+    }
+
+    .demo-portrait-box {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    .demo-portrait-tag {
+      padding: 9px 12px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-soft);
+      border-top: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .demo-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .narration-bubble {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .user-bubble {
+      align-self: flex-end;
+      max-width: 86%;
+      padding: 12px 17px;
+      border-radius: 18px 18px 4px 18px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.42), rgba(79, 70, 229, 0.42));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+
+    .luna-bubble {
+      padding: 17px 20px;
+      border-radius: 18px 18px 18px 4px;
+      background: rgba(13, 18, 38, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .luna-stage-note {
+      display: block;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--lavender-light);
+      margin-bottom: 8px;
+    }
+
+    .demo-choices {
+      padding: 20px 26px 26px;
+      background: rgba(6, 8, 19, 0.86);
+      border-top: 1px solid rgba(192, 132, 252, 0.18);
+    }
+
+    .choices-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .choices-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .choice-card {
+      text-align: left;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: rgba(13, 18, 38, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .choice-card:hover {
+      background: rgba(147, 51, 234, 0.24);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 820px) {
+      .demo-body {
+        grid-template-columns: 1fr;
+      }
+      .demo-portrait-wrap {
+        max-width: 220px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .choices-three {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       11. LIGHTBOX & FOOTER
+       ========================================================================== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(4, 6, 15, 0.93);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-box img {
+      max-height: 82vh;
+      width: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88);
+    }
+
+    .lightbox-btn {
+      margin-top: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(13, 18, 38, 0.95);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: 54px 20px 42px;
+      border-top: 1px solid rgba(192, 132, 252, 0.16);
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 6, 14, 0.96) 100%);
+      text-align: center;
+    }
+
+    .footer-card {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 34px 26px;
+    }
+
+    .footer-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .footer-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Starfield & Celestial Glow -->
+  <canvas id="starfieldCanvas"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-top"></div>
+    <div class="nebula-bottom"></div>
+  </div>
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-crescent" aria-hidden="true"></span>
+        <span>Chosen By The Goddes To Stay</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#story">Story &amp; Luna</a>
+        <a href="#luna">Expressions</a>
+        <a href="#sanctuary">Sanctuary</a>
+        <a href="#prologue">Prologue Comic</a>
+        <a href="#whisper">First Whisper</a>
+      </nav>
+
+      <a href="#sanctuary" class="btn btn-primary nav-btn">Enter the Sanctuary</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-moon" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="dot-gold"></span>
+            <span>Moonlit Celestial Romance Roleplay</span>
+          </div>
+
+          <h1 class="hero-title">Chosen By The Goddes To Stay</h1>
+
+          <p class="hero-subtitle">
+            “A quiet goddess’s endless watch ends the night your lonely soul calls to hers.”
+          </p>
+
+          <div class="hero-hook">
+            Tired of carrying your quiet weight alone? Above the clouds, <strong>Luna</strong>—a forgotten moon goddess—has watched over the night in silent solitude since the dawn of time, slowly burning out from an endless shift with no company. When she feels a sudden resonance with your lonely soul, she pulls you into her moonlit cloud sanctuary to finally share the quiet. Step into a tender, atmospheric romance where two exhausted hearts find warmth under the stars. Come see why she called you up.
+          </div>
+
+          <div class="hero-actions">
+            <a href="#sanctuary" class="btn btn-primary">Enter the Sanctuary</a>
+            <a href="#prologue" class="btn btn-secondary">Read Prologue Comic</a>
+            <a href="#whisper" class="btn btn-secondary">First Whisper Demo</a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="hero-arch-frame">
+            <div class="art-box hero-arch-box" data-img-key="smiling">
+              <img alt="Luna smiling warmly under the full moon" />
+              <div class="art-fallback">✦ Luna • Smiling ✦</div>
+            </div>
+          </div>
+          <div class="hero-badge-bottom">✦ LUNA • THE FORGOTTEN MOON GODDESS ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. STORY & CHARACTER ALLEGORY SECTION (#story)
+         ====================================================================== -->
+    <section id="story">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">✦ Story &amp; Divine Allegory ✦</div>
+          <h2 class="section-title">The Forgotten Moon Goddess</h2>
+          <p class="section-subtitle">
+            An intimate story of eternal nocturnal duty, unspoken fatigue, and the quiet comfort of being chosen.
+          </p>
+        </div>
+
+        <div class="glass glass-gold allegory-grid" style="padding: 24px;">
+          <div class="art-box allegory-portrait-box" data-img-key="blessing">
+            <img alt="Luna bathed in silver moonlight above the clouds" />
+            <div class="art-fallback">✦ Luna • Celestial Blessing ✦</div>
+          </div>
+
+          <div class="allegory-card">
+            <div class="eyebrow">✦ Character Profile ✦</div>
+            <h3>Luna — Keeper of the Quiet Night</h3>
+            <p>
+              Since the dawn of time, Luna has tended the calm of the night sky as a minor, largely forgotten moon goddess with almost no mortal worshippers. Behind her serene poise lies centuries of silent burnout—watching over the world without ever having someone beside her.
+            </p>
+            <p>
+              When she senses a sudden resonance with your lonely soul, she reaches across the dark to bring you into her sanctuary—a goddess’s quiet answer to longing, where two tired hearts can finally rest together.
+            </p>
+
+            <div class="spec-grid">
+              <div><strong>Hair &amp; Eyes:</strong> Flowing pastel lavender hair and luminous amethyst-purple eyes.</div>
+              <div><strong>Gown &amp; Accents:</strong> Ornate white-and-silver high-neck lace gown with gold filigree, purple gemstones, and delicate gold rings.</div>
+              <div><strong>Perpetual Duty:</strong> Quietly keeping the night calm without complaining, carrying centuries of solitary fatigue.</div>
+              <div><strong>Soul Resonance:</strong> Drawn to your lonely mortal soul so neither of you has to watch the night alone.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-row">
+          <article class="glass pillar-box">
+            <div class="pillar-icon" aria-hidden="true">☽</div>
+            <h4>Endless Quiet Duty</h4>
+            <p>
+              Charged with keeping the night peaceful since time began, Luna endures solitary shifts beneath the stars in quiet grace.
+            </p>
+          </article>
+
+          <article class="glass glass-gold pillar-box">
+            <div class="pillar-icon" aria-hidden="true">✧</div>
+            <h4>Magnetic Soul Resonance</h4>
+            <p>
+              A sudden spark across the night draws her to your soul—turning silent exhaustion into tender, flustered devotion.
+            </p>
+          </article>
+
+          <article class="glass pillar-box">
+            <div class="pillar-icon" aria-hidden="true">☁</div>
+            <h4>Warmth Under the Stars</h4>
+            <p>
+              Instead of grand battles, every moment centers on soft conversation, shared quiet, and gentle affection above the clouds.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. INTERACTIVE EXPRESSIONS & MOMENTS SHOWCASE (#luna)
+         ====================================================================== -->
+    <section id="luna">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">✦ Expressions &amp; Moments ✦</div>
+          <h2 class="section-title">All Twelve Faces of Luna</h2>
+          <p class="section-subtitle">
+            Select any mood tab or click any of Luna’s twelve portraits below to explore her expressions, quotes, and moments.
+          </p>
+        </div>
+
+        <div class="glass glass-gold luna-panel">
+          <!-- Mood Filter Pills -->
+          <div class="mood-pills" id="moodPills">
+            <button class="mood-pill active" data-expr="wandering">Wandering</button>
+            <button class="mood-pill" data-expr="blush">Blush</button>
+            <button class="mood-pill" data-expr="hug">Open Hug</button>
+            <button class="mood-pill" data-expr="wink">Playful Wink</button>
+            <button class="mood-pill" data-expr="throwing">Star Heart</button>
+            <button class="mood-pill" data-expr="kiss">Tender Lean</button>
+            <button class="mood-pill" data-expr="music">Moonlit Harp</button>
+            <button class="mood-pill" data-expr="sleeping">Cloud Rest</button>
+            <button class="mood-pill" data-expr="blessing">Blessing</button>
+            <button class="mood-pill" data-expr="cry">Tears</button>
+            <button class="mood-pill" data-expr="angry">Pout</button>
+            <button class="mood-pill" data-expr="smiling">Warm Smile</button>
+          </div>
+
+          <!-- Active Expression Stage -->
+          <div class="luna-stage">
+            <div class="art-box luna-stage-box" id="lunaStageBox">
+              <img id="lunaStageImg" alt="Luna expression preview" />
+              <div class="art-fallback" id="lunaStageFallback">✦ Luna ✦</div>
+            </div>
+
+            <div>
+              <div class="luna-badges" id="lunaStageBadges">
+                <span class="chip">Moonlit Breeze</span>
+                <span class="chip gold">Quiet Contemplation</span>
+              </div>
+
+              <h3 class="luna-stage-title" id="lunaStageTitle">Drifting Through the Night Breeze</h3>
+
+              <blockquote class="luna-stage-quote" id="lunaStageQuote">
+                “The night wind used to pass through empty clouds… until I felt the quiet echo of your soul.”
+              </blockquote>
+
+              <p class="luna-stage-desc" id="lunaStageDesc">
+                Luna tilts her face toward the full moon as silver mist drifts around her lace gown, carrying centuries of peaceful solitude before your arrival.
+              </p>
+            </div>
+          </div>
+
+          <!-- All 12 Character Images Grid -->
+          <div class="all-expressions-heading">Complete Character Gallery (12 Expressions) — Click Any Portrait</div>
+          <div class="expressions-12-grid" id="expressions12Grid">
+            <button class="expr-tile active" data-expr="wandering">
+              <div class="art-box expr-tile-img" data-img-key="wandering">
+                <img alt="Luna wandering" />
+                <div class="art-fallback">Wandering</div>
+              </div>
+              <div class="expr-tile-label">Wandering</div>
+            </button>
+
+            <button class="expr-tile" data-expr="blush">
+              <div class="art-box expr-tile-img" data-img-key="blush">
+                <img alt="Luna blushing" />
+                <div class="art-fallback">Blush</div>
+              </div>
+              <div class="expr-tile-label">Blush</div>
+            </button>
+
+            <button class="expr-tile" data-expr="hug">
+              <div class="art-box expr-tile-img" data-img-key="hug">
+                <img alt="Luna open hug" />
+                <div class="art-fallback">Open Hug</div>
+              </div>
+              <div class="expr-tile-label">Open Hug</div>
+            </button>
+
+            <button class="expr-tile" data-expr="wink">
+              <div class="art-box expr-tile-img" data-img-key="wink">
+                <img alt="Luna winking" />
+                <div class="art-fallback">Wink</div>
+              </div>
+              <div class="expr-tile-label">Wink</div>
+            </button>
+
+            <button class="expr-tile" data-expr="throwing">
+              <div class="art-box expr-tile-img" data-img-key="throwing">
+                <img alt="Luna throwing star heart" />
+                <div class="art-fallback">Star Heart</div>
+              </div>
+              <div class="expr-tile-label">Star Heart</div>
+            </button>
+
+            <button class="expr-tile" data-expr="kiss">
+              <div class="art-box expr-tile-img" data-img-key="kiss">
+                <img alt="Luna tender lean" />
+                <div class="art-fallback">Tender Lean</div>
+              </div>
+              <div class="expr-tile-label">Tender Lean</div>
+            </button>
+
+            <button class="expr-tile" data-expr="music">
+              <div class="art-box expr-tile-img" data-img-key="music">
+                <img alt="Luna playing harp" />
+                <div class="art-fallback">Harp</div>
+              </div>
+              <div class="expr-tile-label">Harp</div>
+            </button>
+
+            <button class="expr-tile" data-expr="sleeping">
+              <div class="art-box expr-tile-img" data-img-key="sleeping">
+                <img alt="Luna resting on clouds" />
+                <div class="art-fallback">Cloud Rest</div>
+              </div>
+              <div class="expr-tile-label">Cloud Rest</div>
+            </button>
+
+            <button class="expr-tile" data-expr="blessing">
+              <div class="art-box expr-tile-img" data-img-key="blessing">
+                <img alt="Luna blessing under moonbeams" />
+                <div class="art-fallback">Blessing</div>
+              </div>
+              <div class="expr-tile-label">Blessing</div>
+            </button>
+
+            <button class="expr-tile" data-expr="cry">
+              <div class="art-box expr-tile-img" data-img-key="cry">
+                <img alt="Luna crying softly" />
+                <div class="art-fallback">Tears</div>
+              </div>
+              <div class="expr-tile-label">Tears</div>
+            </button>
+
+            <button class="expr-tile" data-expr="angry">
+              <div class="art-box expr-tile-img" data-img-key="angry">
+                <img alt="Luna pouting" />
+                <div class="art-fallback">Pout</div>
+              </div>
+              <div class="expr-tile-label">Pout</div>
+            </button>
+
+            <button class="expr-tile" data-expr="smiling">
+              <div class="art-box expr-tile-img" data-img-key="smiling">
+                <img alt="Luna smiling gently" />
+                <div class="art-fallback">Warm Smile</div>
+              </div>
+              <div class="expr-tile-label">Warm Smile</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SANCTUARY LOCATIONS GALLERY (#sanctuary)
+         ====================================================================== -->
+    <section id="sanctuary">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">✦ Cloud-Formed Sanctuary ✦</div>
+          <h2 class="section-title">Places Above the Clouds</h2>
+          <p class="section-subtitle">
+            Every archway, terrace, and resting alcove in Luna’s sanctuary is woven from glowing clouds beneath the full moon.
+          </p>
+        </div>
+
+        <div class="glass glass-gold sanctuary-stage">
+          <div class="sanctuary-stage-grid">
+            <div class="art-box sanctuary-stage-img" id="sanctuaryStageBox">
+              <img id="sanctuaryStageImg" alt="Cloud Sanctuary scene" />
+              <div class="art-fallback" id="sanctuaryStageFallback">✦ Cloud Sanctuary ✦</div>
+            </div>
+
+            <div class="sanctuary-stage-info">
+              <div class="eyebrow">✦ Selected Location ✦</div>
+              <h3 id="sanctuaryStageTitle">Cloud-Sculpted Sanctuary</h3>
+              <p id="sanctuaryStageDesc">
+                Pillars, domes, and stairways formed from luminous clouds float above a starry mist sea, lit by a radiant full moon where mortal time cannot reach.
+              </p>
+              <span class="chip gold" id="sanctuaryStageTag">Sanctuary Heart • Full Moon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sanctuary-grid-6" id="sanctuaryGrid6">
+          <button class="sanctuary-card active" data-place="sanctuary">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_sanctuary">
+              <img alt="Cloud Sanctuary" />
+              <div class="art-fallback">Cloud Sanctuary</div>
+            </div>
+            <div class="sanctuary-card-title">Cloud Sanctuary</div>
+          </button>
+
+          <button class="sanctuary-card" data-place="gate">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_gate">
+              <img alt="Cloud Gate" />
+              <div class="art-fallback">Cloud Gate</div>
+            </div>
+            <div class="sanctuary-card-title">Cloud Gate</div>
+          </button>
+
+          <button class="sanctuary-card" data-place="bath">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_bath">
+              <img alt="Starlight Waters" />
+              <div class="art-fallback">Starlight Waters</div>
+            </div>
+            <div class="sanctuary-card-title">Starlight Waters</div>
+          </button>
+
+          <button class="sanctuary-card" data-place="bed">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_bed">
+              <img alt="Cloud Bed" />
+              <div class="art-fallback">Cloud Bed</div>
+            </div>
+            <div class="sanctuary-card-title">Cloud Bed</div>
+          </button>
+
+          <button class="sanctuary-card" data-place="food">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_food">
+              <img alt="Midnight Feast" />
+              <div class="art-fallback">Midnight Feast</div>
+            </div>
+            <div class="sanctuary-card-title">Midnight Feast</div>
+          </button>
+
+          <button class="sanctuary-card" data-place="moon">
+            <div class="art-box sanctuary-card-img" data-img-key="bg_moon">
+              <img alt="Full Moon Sky" />
+              <div class="art-fallback">Full Moon Sky</div>
+            </div>
+            <div class="sanctuary-card-title">Full Moon Sky</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PROLOGUE 2-PAGE COMIC SECTION (#prologue)
+         ====================================================================== -->
+    <section id="prologue">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">✦ Two-Page Prologue Comic ✦</div>
+          <h2 class="section-title">How Your Summons Began</h2>
+          <p class="section-subtitle">
+            Click either comic page to open the full-screen reader and follow Luna from her solitary watch to welcoming you above the clouds.
+          </p>
+        </div>
+
+        <div class="comic-two-col">
+          <button class="glass comic-card" onclick="openComicLightbox('comic1', 'Prologue Page 1 — Forever Watching the Quiet Night')">
+            <div class="art-box comic-img-box" data-img-key="comic1">
+              <img alt="Prologue Comic Page 1" />
+              <div class="art-fallback">✦ Prologue Page 1 ✦</div>
+            </div>
+            <div class="comic-footer">
+              <div>
+                <h3>Page 1 — Forever Watching the Quiet Night</h3>
+                <p>Alone on duty until a lonely soul’s starlight reaches her.</p>
+              </div>
+              <span class="zoom-badge">View Full Page ⤢</span>
+            </div>
+          </button>
+
+          <button class="glass comic-card" onclick="openComicLightbox('comic2', 'Prologue Page 2 — Above the Clouds')">
+            <div class="art-box comic-img-box" data-img-key="comic2">
+              <img alt="Prologue Comic Page 2" />
+              <div class="art-fallback">✦ Prologue Page 2 ✦</div>
+            </div>
+            <div class="comic-footer">
+              <div>
+                <h3>Page 2 — Above the Clouds</h3>
+                <p>Flustered and grateful, Luna welcomes you into her night.</p>
+              </div>
+              <span class="zoom-badge">View Full Page ⤢</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. INTERACTIVE "FIRST WHISPER" DEMO (#whisper)
+         ====================================================================== -->
+    <section id="whisper">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">✦ Interactive Opening Scene ✦</div>
+          <h2 class="section-title">First Whisper Demo</h2>
+          <p class="section-subtitle">
+            Choose one of the three opening responses below to see how Luna’s expression, portrait, and dialogue react to you.
+          </p>
+        </div>
+
+        <div class="glass glass-gold demo-shell">
+          <div class="demo-header">
+            <div class="demo-status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <div>
+                <strong style="font-size: 0.92rem; color: #ffffff;">Luna’s Cloud Sanctuary</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Opening Beat • Interactive Preview</div>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.78rem;" onclick="resetDemo()">
+              ↺ Reset Scene
+            </button>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-portrait-wrap">
+              <div class="art-box demo-portrait-box" id="demoPortraitBox">
+                <img id="demoPortraitImg" alt="Luna reacting in the opening scene" />
+                <div class="art-fallback">✦ Luna ✦</div>
+              </div>
+              <div class="demo-portrait-tag" id="demoPortraitTag">FLUSTERED &amp; RELIEVED</div>
+            </div>
+
+            <div class="demo-feed" id="demoFeed">
+              <div class="narration-bubble">
+                Silver mist parts around you beneath a luminous full moon. Cloud arches rise in the quiet night air while Luna stands nearby, her pastel lavender hair swaying gently and a soft flush rising across her cheeks as she sees you arrived.
+              </div>
+
+              <div class="luna-bubble">
+                <span class="luna-stage-note">She presses a delicate hand near her lips, her amethyst eyes shining with shy relief.</span>
+                “Y-you’re really here… I’ve watched over the night alone for so long, and when I felt your lonely soul… I just didn’t want to be alone anymore. Will you stay with me?”
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-choices">
+            <div class="choices-title">✦ Choose Your Response:</div>
+            <div class="choices-three">
+              <button class="choice-card" onclick="chooseReply('stay')">
+                “I’m right here, Luna. You don’t have to watch the night alone anymore.”
+              </button>
+              <button class="choice-card" onclick="chooseReply('tease')">
+                “You pulled me all the way above the clouds just because you missed company?”
+              </button>
+              <button class="choice-card" onclick="chooseReply('comfort')">
+                “You’ve worked so long in the quiet… let’s just sit together and rest.”
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="glass glass-gold footer-card">
+        <div class="eyebrow">✦ Beneath the Full Moon ✦</div>
+        <h2>Chosen By The Goddes To Stay</h2>
+        <p>
+          Step above the clouds into a quiet, starlit sanctuary where a forgotten moon goddess has been waiting to share the night with you.
+        </p>
+        <a href="#whisper" class="btn btn-primary">Replay First Whisper ↑</a>
+      </div>
+      <p class="copyright">Chosen By The Goddes To Stay — Celestial AI Roleplay Story</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Comic Lightbox -->
+  <div class="lightbox-overlay" id="comicLightbox" onclick="closeComicLightbox(event)">
+    <div class="lightbox-box">
+      <img id="lightboxComicImg" alt="Full size prologue comic page" />
+      <button class="lightbox-btn" onclick="closeComicLightbox(event, true)">✕ Close Page</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: IMAGE FALLBACK REGISTRY, STARFIELD & INTERACTIVE SECTIONS
+       ======================================================================== -->
+  <script>
+    /**
+     * Centralized image candidate registry supporting both `_2` filenames,
+     * base filenames, and hash-named assets so every image loads reliably
+     * with automatic fallback if a specific filename isn't present.
+     */
+    const IMAGE_REGISTRY = {
+      wandering: ['Luna_wandering_2.jpg', 'Luna_wandering.jpg', 'Luna_index base.jpg'],
+      blush: ['Luna_blush_2.jpg', 'Luna_blush.jpg', 'Luna_smiling_2.jpg'],
+      hug: ['Luna_hug_2.jpg', 'Luna_hug.jpg', 'Luna_smiling_2.jpg'],
+      wink: ['Luna_wink_2.jpg', 'Luna_wink.jpg', 'Luna_throwing_2.jpg'],
+      throwing: ['Luna_throwing_2.jpg', 'Luna_throwing.jpg', 'Luna_wink_2.jpg'],
+      kiss: ['Luna_kiss_2.jpg', 'Luna_kiss.jpg', 'Luna_blush_2.jpg'],
+      music: ['Luna_music_2.jpg', 'Luna_music.jpg', 'Luna_wandering_2.jpg'],
+      sleeping: ['Luna_sleeping_2.jpg', 'Luna_sleeping.jpg', 'Luna_wandering_2.jpg'],
+      blessing: ['Luna_blessing_2.jpg', 'Luna_blessing.jpg', 'Luna_smiling_2.jpg'],
+      cry: ['Luna_cry_2.jpg', 'Luna_cry.jpg', 'Luna_blush_2.jpg'],
+      angry: ['Luna_angry_2.jpg', 'Luna_angry.jpg', 'Luna_blush_2.jpg'],
+      smiling: ['Luna_smiling_2.jpg', 'Luna_smiling.jpg', 'Luna_hug_2.jpg'],
+
+      bg_sanctuary: ['bg_sanctuary_2.jpg', 'bg_sanctuary.jpg', 'watermarked_img_3386303298186846808.jpg', 'ec73ffb9.jpeg', 'bg_moon_2.jpg'],
+      bg_gate: ['bg_gate_2.jpg', 'bg_gate.jpg', 'bg_sanctuary_2.jpg', 'bg_moon_2.jpg'],
+      bg_bath: ['bg_bath_2.jpg', 'bg_bath_3.jpg', 'bg_bath.jpg', 'bg_moon_2.jpg'],
+      bg_bed: ['bg_bed_2.jpg', 'bg_bed_3.jpg', 'bg_bed.jpg', 'bg_moon_2.jpg'],
+      bg_food: ['bg_food_2.jpg', 'bg_food_3.jpg', 'bg_food.jpg', 'bg_moon_2.jpg'],
+      bg_moon: ['bg_moon_2.jpg', 'bg_moon_3.jpg', 'bg_moon.jpg', 'bg_sanctuary_2.jpg'],
+
+      comic1: ['Comic1_2.jpg', 'Comic1.jpg', 'watermarked_img_15501571186911057567.jpg', 'f8b0f9d3.jpeg'],
+      comic2: ['Comic2_2.jpg', 'Comic2.jpg', 'watermarked_img_12466856633444579758.jpg', '7afdde3e.jpeg']
+    };
+
+    /**
+     * Loads an ordered list of candidate image URLs into an <img> element,
+     * toggling `.art-ready` on its parent `.art-box` once a source succeeds.
+     */
+    function applyImageFallback(imgEl, keyOrCandidates) {
+      if (!imgEl) return;
+      const box = imgEl.closest('.art-box');
+      const candidates = Array.isArray(keyOrCandidates)
+        ? keyOrCandidates
+        : (IMAGE_REGISTRY[keyOrCandidates] || [keyOrCandidates]);
+
+      let idx = 0;
+      if (box) box.classList.remove('art-ready');
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          if (box) box.classList.remove('art-ready');
+          return;
+        }
+        const candidateSrc = candidates[idx++];
+        imgEl.onload = function () {
+          if (box) box.classList.add('art-ready');
+        };
+        imgEl.onerror = function () {
+          tryNext();
+        };
+        imgEl.src = candidateSrc;
+      }
+
+      tryNext();
+    }
+
+    // Hydrate every static [data-img-key] element on load
+    document.querySelectorAll('[data-img-key]').forEach(box => {
+      const key = box.getAttribute('data-img-key');
+      const img = box.querySelector('img');
+      applyImageFallback(img, key);
+    });
+
+    // 1. Animated Starfield Canvas
+    (function setupStarfield() {
+      const canvas = document.getElementById('starfieldCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let stars = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const total = Math.min(165, Math.floor((width * height) / 9500));
+        stars = Array.from({ length: total }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.55 + 0.35,
+          alpha: Math.random(),
+          delta: (Math.random() * 0.012 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
+          tint: Math.random() > 0.78 ? '#fde68a' : (Math.random() > 0.45 ? '#e9d5ff' : '#ffffff')
+        }));
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.alpha += s.delta;
+          if (s.alpha >= 1 || s.alpha <= 0.14) s.delta *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.tint;
+          ctx.globalAlpha = Math.max(0.14, Math.min(1, s.alpha));
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      render();
+    })();
+
+    // 2. Interactive 12-Expression Luna Showcase
+    const LUNA_EXPRESSIONS = {
+      wandering: {
+        label: 'Wandering',
+        badges: ['Night Breeze', 'Quiet Contemplation'],
+        title: 'Drifting Through the Night Breeze',
+        quote: '“The night wind used to pass through empty clouds… until I felt the quiet echo of your soul.”',
+        desc: 'Luna turns her face toward the silver moonlight as her pastel lavender hair lifts in the breeze, carrying centuries of peaceful solitude before your arrival.'
+      },
+      blush: {
+        label: 'Blush',
+        badges: ['Shy & Sheltered', 'Deep Crimson Blush'],
+        title: 'Flustered by Your Presence',
+        quote: '“D-don’t stare like that… Having someone actually look at me up here makes my heart race.”',
+        desc: 'Unused to close companionship, Luna blushes softly and brings a hand near her lips as the warmth of your presence settles into her quiet sky.'
+      },
+      hug: {
+        label: 'Open Hug',
+        badges: ['Open Arms', 'Relieved Heart'],
+        title: 'Welcoming You With Open Arms',
+        quote: '“Come closer. You don’t have to carry that heavy quiet all by yourself anymore.”',
+        desc: 'Her amethyst eyes warm with relief as she reaches out both hands beneath the full moon, offering a gentle sanctuary free of judgment or hurry.'
+      },
+      wink: {
+        label: 'Playful Wink',
+        badges: ['Gentle Tease', 'Starlit Spark'],
+        title: 'A Playful Wink Under the Moon',
+        quote: '“Since the moon goddess chose you to stay, you’re officially my favorite part of the night~”',
+        desc: 'Beneath her calm celestial grace hides a sweet, teasing streak—winking lightly once she realizes you’re willing to keep her company.'
+      },
+      throwing: {
+        label: 'Star Heart',
+        badges: ['Moonlight Magic', 'Affectionate'],
+        title: 'Sending a Glowing Heart of Starlight',
+        quote: '“Catch it! A tiny spark of starlight just for you, so the dark never feels cold again.”',
+        desc: 'With a delicate ring-adorned hand and a soft wink, Luna sends a luminous heart of rose starlight drifting toward you.'
+      },
+      kiss: {
+        label: 'Tender Lean',
+        badges: ['Close & Tender', 'Eyes Closed'],
+        title: 'Leaning In With Quiet Tenderness',
+        quote: '“I didn’t know what longing truly meant… until my heart refused to let you leave.”',
+        desc: 'Eyes softly closed and cheeks flushed, Luna leans in with unhurried tenderness—experiencing closeness like a goddess discovering love for the first time.'
+      },
+      music: {
+        label: 'Moonlit Harp',
+        badges: ['Celestial Melody', 'Serene Calm'],
+        title: 'Playing a Lullaby on Her Harp',
+        quote: '“Every note calms the night sky… and tonight, every string is playing for you.”',
+        desc: 'Seated beside her ornate wooden harp under the stars, Luna plucks gentle, soothing notes that weave peace through the drifting clouds.'
+      },
+      sleeping: {
+        label: 'Cloud Rest',
+        badges: ['Silent Burnout', 'Soft Exhaustion'],
+        title: 'Resting on the Drifting Clouds',
+        quote: '“Even the moon needs a moment to rest… when someone safe is watching over her.”',
+        desc: 'Curled across pillowy night clouds with her long lavender hair fanning out like mist, Luna reveals the quiet fatigue of her endless duty.'
+      },
+      blessing: {
+        label: 'Blessing',
+        badges: ['Lunar Radiance', 'Sacred Calm'],
+        title: 'Basking in the Moon’s Blessing',
+        quote: '“Beneath this silver light, all earthly sorrow fades into quiet peace.”',
+        desc: 'Moonbeams cascade around Luna’s white-and-gold lace gown as she raises her arms in quiet reverence over the night sky.'
+      },
+      cry: {
+        label: 'Tears',
+        badges: ['Vulnerable Ache', 'Unspoken Loneliness'],
+        title: 'Tears of Centuries-Old Solitude',
+        quote: '“I never cried over my duty before… I just didn’t realize how lonely I truly was until you came.”',
+        desc: 'Clear tears trace her flushed cheeks as her hand rests near her high lace collar—a rare, honest moment showing how deeply she needed company.'
+      },
+      angry: {
+        label: 'Pout',
+        badges: ['Crossed Arms', 'Flustered Pride'],
+        title: 'A Fierce Little Goddess Pout',
+        quote: '“Hmph! I’m a moon goddess, not some lonely stray—stop smiling like you know everything!”',
+        desc: 'With arms crossed and amethyst eyes narrowed in a mock glare, Luna tries to guard her divine dignity whenever you tease her.'
+      },
+      smiling: {
+        label: 'Warm Smile',
+        badges: ['Gentle Devotion', 'Reaching Hand'],
+        title: 'Reaching Out With a Soft Smile',
+        quote: '“Welcome to my sanctuary. Stay as long as your heart wants a quiet place to rest.”',
+        desc: 'A warm, genuine smile brightens Luna’s face as she extends her hand in the moonlight—glad that her summons brought you home to the stars.'
+      }
+    };
+
+    function selectLunaExpression(key) {
+      const data = LUNA_EXPRESSIONS[key];
+      if (!data) return;
+
+      const stageImg = document.getElementById('lunaStageImg');
+      const stageFallback = document.getElementById('lunaStageFallback');
+      stageFallback.textContent = '✦ Luna • ' + data.label + ' ✦';
+      applyImageFallback(stageImg, key);
+
+      document.getElementById('lunaStageTitle').textContent = data.title;
+      document.getElementById('lunaStageQuote').textContent = data.quote;
+      document.getElementById('lunaStageDesc').textContent = data.desc;
+
+      document.getElementById('lunaStageBadges').innerHTML = data.badges
+        .map((b, i) => `<span class="chip ${i === 1 ? 'gold' : ''}">${b}</span>`)
+        .join('');
+
+      document.querySelectorAll('.mood-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.getAttribute('data-expr') === key);
+      });
+
+      document.querySelectorAll('.expr-tile').forEach(tile => {
+        tile.classList.toggle('active', tile.getAttribute('data-expr') === key);
+      });
+    }
+
+    document.querySelectorAll('.mood-pill, .expr-tile').forEach(el => {
+      el.addEventListener('click', () => selectLunaExpression(el.getAttribute('data-expr')));
+    });
+
+    selectLunaExpression('wandering');
+
+    // 3. Interactive Cloud Sanctuary Locations Gallery
+    const SANCTUARY_LOCATIONS = {
+      sanctuary: {
+        key: 'bg_sanctuary',
+        title: 'Cloud-Sculpted Sanctuary',
+        desc: 'Pillars, domes, and stairways formed from luminous clouds float above a starry mist sea, lit by a radiant full moon where mortal time cannot reach.',
+        tag: 'Sanctuary Heart • Formed of Clouds'
+      },
+      gate: {
+        key: 'bg_gate',
+        title: 'Celestial Cloud Gate',
+        desc: 'An ornate filigree arch rising above cloud-formed steps under glowing starlight—the threshold where your lonely soul crosses into Luna’s realm.',
+        tag: 'Threshold of the Sky • Starlit Arch'
+      },
+      bath: {
+        key: 'bg_bath',
+        title: 'Starlight Cloud Waters',
+        desc: 'Calm, shimmering waters cradled by soft cloud banks and silver moonbeams, rippling gently with quiet celestial magic.',
+        tag: 'Moonlit Ripples • Tranquil Mist'
+      },
+      bed: {
+        key: 'bg_bed',
+        title: 'Pillow-Soft Cloud Bed',
+        desc: 'A weightless resting bed shaped from soft cumulus clouds beneath the full moon and stars, made for deep, peaceful rest.',
+        tag: 'Weightless Rest • Beneath the Stars'
+      },
+      food: {
+        key: 'bg_food',
+        title: 'Candlelit Cloud Feast',
+        desc: 'A table set with glowing candles, rich wine, and fruits floating above a sea of clouds—prepared so you and Luna can share a quiet evening together.',
+        tag: 'Shared Company • Candle & Moon'
+      },
+      moon: {
+        key: 'bg_moon',
+        title: 'Full Moon Cloud Valley',
+        desc: 'A sweeping valley of silver clouds opening toward a brilliant full moon—the quiet sky Luna has watched over since the dawn of time.',
+        tag: 'Eternal Watch • Silver Horizon'
+      }
+    };
+
+    document.querySelectorAll('.sanctuary-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const placeKey = card.getAttribute('data-place');
+        const info = SANCTUARY_LOCATIONS[placeKey];
+        if (!info) return;
+
+        document.querySelectorAll('.sanctuary-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        const img = document.getElementById('sanctuaryStageImg');
+        document.getElementById('sanctuaryStageFallback').textContent = '✦ ' + info.title + ' ✦';
+        applyImageFallback(img, info.key);
+
+        document.getElementById('sanctuaryStageTitle').textContent = info.title;
+        document.getElementById('sanctuaryStageDesc').textContent = info.desc;
+        document.getElementById('sanctuaryStageTag').textContent = info.tag;
+      });
+    });
+
+    (function initDefaultSanctuary() {
+      const def = SANCTUARY_LOCATIONS.sanctuary;
+      document.getElementById('sanctuaryStageFallback').textContent = '✦ ' + def.title + ' ✦';
+      applyImageFallback(document.getElementById('sanctuaryStageImg'), def.key);
+    })();
+
+    // 4. Prologue Comic Lightbox Viewer
+    function openComicLightbox(comicKey, titleText) {
+      const overlay = document.getElementById('comicLightbox');
+      const img = document.getElementById('lightboxComicImg');
+      img.alt = titleText;
+      applyImageFallback(img, comicKey);
+      overlay.classList.add('open');
+    }
+
+    function closeComicLightbox(event, forceClose) {
+      if (forceClose || (event && event.target && event.target.id === 'comicLightbox')) {
+        document.getElementById('comicLightbox').classList.remove('open');
+      }
+    }
+
+    // 5. Interactive "First Whisper" Demo
+    const DEMO_INITIAL_FEED = document.getElementById('demoFeed').innerHTML;
+
+    const DEMO_RESPONSES = {
+      stay: {
+        user: '“I’m right here, Luna. You don’t have to watch the night alone anymore.”',
+        exprKey: 'hug',
+        tag: 'OPEN-ARMED & RELIEVED',
+        note: 'Her eyes soften with sudden warmth as she opens her arms under the silver moonlight.',
+        reply: '“You really mean that…? For the first time in forever, the night doesn’t feel so heavy. Come—let’s stay right here under the stars together.”'
+      },
+      tease: {
+        user: '“You pulled me all the way above the clouds just because you missed company?”',
+        exprKey: 'wink',
+        tag: 'FLUSTERED & PLAYFUL',
+        note: 'A pink blush rises across her cheeks before she winks with a shy, teasing smile.',
+        reply: '“W-well… a moon goddess is allowed a little selfishness after centuries on duty! Since you’re here anyway, you’re not allowed to leave in a rush~”'
+      },
+      comfort: {
+        user: '“You’ve worked so long in the quiet… let’s just sit together and rest.”',
+        exprKey: 'smiling',
+        tag: 'GENTLE & GRATEFUL',
+        note: 'A quiet sigh leaves her lips as a warm, genuine smile lights up her face and she reaches out her hand.',
+        reply: '“Nobody has ever said that to me before… Thank you. Just having you beside me already feels like the greatest comfort in the sky.”'
+      }
+    };
+
+    function chooseReply(choiceKey) {
+      const item = DEMO_RESPONSES[choiceKey];
+      if (!item) return;
+
+      applyImageFallback(document.getElementById('demoPortraitImg'), item.exprKey);
+      document.getElementById('demoPortraitTag').textContent = item.tag;
+
+      document.getElementById('demoFeed').innerHTML = DEMO_INITIAL_FEED + `
+        <div class="user-bubble">${item.user}</div>
+        <div class="luna-bubble">
+          <span class="luna-stage-note">${item.note}</span>
+          ${item.reply}
+        </div>
+      `;
+    }
+
+    function resetDemo() {
+      applyImageFallback(document.getElementById('demoPortraitImg'), 'blush');
+      document.getElementById('demoPortraitTag').textContent = 'FLUSTERED & RELIEVED';
+      document.getElementById('demoFeed').innerHTML = DEMO_INITIAL_FEED;
+    }
+
+    applyImageFallback(document.getElementById('demoPortraitImg'), 'blush');
+  </script>
+</body>
+</html>
